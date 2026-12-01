@@ -160,6 +160,10 @@ extern enum BacklightOnRxTx_t gSetting_backlight_on_tx_rx;
 	extern bool              gSetting_DarkMode;
 #endif
 
+#ifdef ENABLE_BACKGROUND_RSSI
+	extern bool              gSetting_BackRSSI;
+#endif
+
 #ifdef ENABLE_AUDIO_BAR
 	extern bool              gSetting_mic_bar;
 #endif

@@ -107,6 +107,9 @@ enum
 #ifdef ENABLE_DARK_MODE
 	MENU_DARK_MODE,
 #endif
+#ifdef ENABLE_BACKGROUND_RSSI
+	MENU_BACKGROUND_RSSI,
+#endif
 #ifdef ENABLE_NOAA
 	MENU_NOAA_S,
 #endif

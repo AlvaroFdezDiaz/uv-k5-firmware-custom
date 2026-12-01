@@ -288,15 +288,32 @@ void UI_MAIN_PrintAGC(bool now)
 
 void UI_MAIN_TimeSlice500ms(void)
 {
-	if(gScreenToDisplay==DISPLAY_MAIN) {
-#ifdef ENABLE_AGC_SHOW_DATA
-		UI_MAIN_PrintAGC(true);
-		return;
-#endif
+	if(gScreenToDisplay==DISPLAY_MAIN) { 
+		#ifdef ENABLE_AGC_SHOW_DATA
+				UI_MAIN_PrintAGC(true);
+				return;
+		#endif
+		#ifdef ENABLE_BACKGROUND_RSSI
+				if(gSetting_BackRSSI) {
+					if(gCurrentFunction != FUNCTION_TRANSMIT && gCurrentFunction != FUNCTION_POWER_SAVE && (center_line == CENTER_LINE_NONE || center_line == CENTER_LINE_RSSI)) {
+						if(!(gSetting_live_DTMF_decoder && gDTMF_RX_live[0] != 0)) { // Checks if DTMF live has something to display
+							center_line = CENTER_LINE_RSSI;
+							DisplayRSSIBar(true);
+						}
+					}
+				} else {
+					if(FUNCTION_IsRx())
+					{
+						DisplayRSSIBar(true);
+					}
+				}
+				#else
+					if(FUNCTION_IsRx())
+					{
+						DisplayRSSIBar(true);
+					}
+		#endif
 
-		if(FUNCTION_IsRx()) {
-			DisplayRSSIBar(true);
-		}
 	}
 }
 

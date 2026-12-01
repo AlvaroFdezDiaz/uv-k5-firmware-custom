@@ -120,6 +120,9 @@ const t_menu_item MenuList[] =
 #ifdef ENABLE_DARK_MODE
 	{"DarkMd", VOICE_ID_INVALID,                       MENU_DARK_MODE     },
 #endif
+#ifdef ENABLE_BACKGROUND_RSSI
+	{"BgRSSI", VOICE_ID_INVALID,                 	 MENU_BACKGROUND_RSSI },
+#endif
 #ifdef ENABLE_VOX
 	{"VOX",    VOICE_ID_VOX,                           MENU_VOX           },
 #endif
@@ -620,6 +623,9 @@ void UI_DisplayMenu(void)
 		#endif
 		#ifdef ENABLE_DARK_MODE
 			case MENU_DARK_MODE:
+		#endif
+		#ifdef ENABLE_BACKGROUND_RSSI
+			case MENU_BACKGROUND_RSSI:
 		#endif
 		case MENU_BCL:
 		case MENU_BEEP:

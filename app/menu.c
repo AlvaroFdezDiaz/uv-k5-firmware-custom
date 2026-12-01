@@ -230,6 +230,9 @@ int MENU_GetLimits(uint8_t menu_id, int32_t *pMin, int32_t *pMax)
 		#ifdef ENABLE_DARK_MODE
 			case MENU_DARK_MODE:
 		#endif
+		#ifdef ENABLE_BACKGROUND_RSSI
+			case MENU_BACKGROUND_RSSI:
+		#endif
 		#ifdef ENABLE_AUDIO_BAR
 			case MENU_MIC_BAR:
 		#endif
@@ -718,6 +721,12 @@ void MENU_AcceptSetting(void)
 				break;
 		#endif
 
+		#ifdef ENABLE_BACKGROUND_RSSI
+			case MENU_BACKGROUND_RSSI:
+				gSetting_BackRSSI = gSubMenuSelection;
+				break;
+		#endif
+
 		#ifdef ENABLE_NOAA
 			case MENU_NOAA_S:
 				gEeprom.NOAA_AUTO_SCAN = gSubMenuSelection;
@@ -1098,6 +1107,13 @@ void MENU_ShowCurrentSetting(void)
 #ifdef ENABLE_DARK_MODE
 		case MENU_DARK_MODE:
 			gSubMenuSelection = gSetting_DarkMode;
+			break;
+
+#endif
+
+#ifdef ENABLE_BACKGROUND_RSSI
+		case MENU_BACKGROUND_RSSI:
+			gSubMenuSelection = gSetting_BackRSSI;
 			break;
 
 #endif

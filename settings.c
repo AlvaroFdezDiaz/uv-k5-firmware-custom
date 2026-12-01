@@ -238,8 +238,14 @@ void SETTINGS_InitEEPROM(void)
 	gSetting_200TX             = (Data[3] < 2) ? Data[3] : false;
 	gSetting_500TX             = (Data[4] < 2) ? Data[4] : false;
 	gSetting_350EN             = (Data[5] < 2) ? Data[5] : true;
-	gSetting_ScrambleEnable    = (Data[6] < 2) ? Data[6] : true;
-	//gSetting_TX_EN             = (Data[7] & (1u << 0)) ? true : false;
+	//gSetting_ScrambleEnable    = (Data[6] < 2) ? Data[6] : true;
+	gSetting_ScrambleEnable    = (Data[6] & 1u) ? true : false;
+
+	#ifdef ENABLE_BACKGROUND_RSSI
+		gSetting_BackRSSI 	   = (Data[6] & (1u << 1)) ? true : false;
+	#endif
+
+;	//gSetting_TX_EN             = (Data[7] & (1u << 0)) ? true : false;
 	
 	#ifdef ENABLE_DARK_MODE
 		gSetting_DarkMode      = !(Data[7] & (1u << 0)) ? true : false;
@@ -584,7 +590,12 @@ void SETTINGS_SaveSettings(void)
 	State[3]  = gSetting_200TX;
 	State[4]  = gSetting_500TX;
 	State[5]  = gSetting_350EN;
-	State[6]  = gSetting_ScrambleEnable;
+	State[6]  = (gSetting_ScrambleEnable ? 1u : 0u);
+
+	#ifdef ENABLE_BACKGROUND_RSSI
+		if(gSetting_BackRSSI)		 State[6] |= (1u << 1);
+	#endif
+
 	//if (!gSetting_TX_EN)             State[7] &= ~(1u << 0);
 	
 	#ifdef ENABLE_DARK_MODE

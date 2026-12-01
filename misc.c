@@ -99,6 +99,11 @@ enum BacklightOnRxTx_t gSetting_backlight_on_tx_rx;
 	bool		  gSetting_DarkMode;
 #endif
 
+#ifdef ENABLE_BACKGROUND_RSSI
+	bool		  gSetting_BackRSSI;
+#endif
+
+
 #ifdef ENABLE_AUDIO_BAR
 	bool          gSetting_mic_bar;
 #endif
